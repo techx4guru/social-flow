@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useRef, useState } from "react";
+import { useFormStatus } from "react-dom";
 import { analyzeTrend, TrendAnalysisState } from "./actions";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,7 +35,7 @@ function SubmitButton() {
 }
 
 export function TrendAnalyzer() {
-  const [state, formAction] = useFormState(analyzeTrend, initialState);
+  const [state, formAction] = useActionState(analyzeTrend, initialState);
 
   return (
     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
