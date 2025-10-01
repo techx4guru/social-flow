@@ -20,6 +20,7 @@ import {
   MoreVertical,
   CheckCircle,
   PlusCircle,
+  Users,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
