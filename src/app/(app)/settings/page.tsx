@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -10,11 +11,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ArrowLeft } from "lucide-react";
 
 export default function SettingsPage() {
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-3xl font-bold font-headline">Settings</h1>
+       <div className="flex items-center gap-4">
+        <Button variant="outline" size="icon" asChild>
+            <Link href="/dashboard">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="sr-only">Back to Dashboard</span>
+            </Link>
+        </Button>
+        <h1 className="text-3xl font-bold font-headline">Settings</h1>
+      </div>
 
       <Card>
         <CardHeader>
