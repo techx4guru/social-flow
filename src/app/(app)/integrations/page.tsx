@@ -30,4 +30,27 @@ export default function IntegrationsPage() {
                             <div className="flex items-center space-x-4">
                                 <div className="text-2xl font-bold w-8 h-8 rounded-full bg-muted flex items-center justify-center">
                                     {integration.name.charAt(0)}
-                                
+                                </div>
+                                <div className="flex-1">
+                                    <p className="font-semibold">{integration.name}</p>
+                                    <p className="text-sm text-muted-foreground">{integration.description}</p>
+                                </div>
+                            </div>
+                            {integration.connected ? (
+                                <Button variant="secondary" disabled>
+                                    <CheckCircle className="mr-2 h-4 w-4" />
+                                    Connected
+                                </Button>
+                            ) : (
+                                <Button>
+                                    <PlusCircle className="mr-2 h-4 w-4" />
+                                    Connect
+                                </Button>
+                            )}
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+        </div>
+    );
+}
