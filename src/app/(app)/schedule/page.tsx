@@ -44,4 +44,10 @@ export default function SchedulePage() {
                                 <p className="text-muted-foreground">No posts scheduled for today.</p>
                                 <Button variant="link" className="text-primary">Schedule a post</Button>
                             </div>
-                        </Card
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
+        </div>
+    );
+}
