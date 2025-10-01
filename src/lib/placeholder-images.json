@@ -3,4 +3,8 @@
     {
       "id": "user-avatar-1",
       "description": "User avatar",
-      "imageUrl": "https://picsum.photos/seed/user1/40/
+      "imageUrl": "https://images.unsplash.com/photo-1599566150163-29194dcaad36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb258ZW58MHx8fHwxNzU5MjcxMDYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person"
+    }
+  ]
+}

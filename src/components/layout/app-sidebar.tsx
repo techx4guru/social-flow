@@ -23,4 +23,8 @@ export function AppSidebar() {
         <SidebarNav />
       </SidebarContent>
       <SidebarFooter>
-        {/* Placeholder for footer
+        {/* Placeholder for footer */}
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
