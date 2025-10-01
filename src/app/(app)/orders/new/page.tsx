@@ -97,4 +97,9 @@ export default function NewOrderPage() {
             <Button type="submit" className="w-full">
               Place Order
             </Button>
-          </form
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
