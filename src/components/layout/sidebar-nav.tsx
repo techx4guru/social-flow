@@ -16,21 +16,35 @@ import {
   TrendingUp,
   Users,
   Wallet,
+  Shield,
+  UserCog
 } from 'lucide-react';
+import { useAuth } from '@/hooks/use-auth';
 
-const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/schedule', icon: Calendar, label: 'Schedule' },
-  { href: '/trends', icon: TrendingUp, label: 'Trends' },
-  { href: '/orders', icon: ShoppingCart, label: 'Orders' },
-  { href: '/wallet', icon: Wallet, label: 'Wallet' },
-  { href: '/affiliate', icon: Users, label: 'Affiliate' },
-  { href: '/integrations', icon: Plug, label: 'Integrations' },
-  { href: '/settings', icon: Settings, label: 'Settings' },
+const allNavItems = [
+  // User items
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', roles: ['user', 'admin'] },
+  { href: '/schedule', icon: Calendar, label: 'Schedule', roles: ['user'] },
+  { href: '/trends', icon: TrendingUp, label: 'Trends', roles: ['user'] },
+  { href: '/orders', icon: ShoppingCart, label: 'Orders', roles: ['user', 'admin'] },
+  { href: '/wallet', icon: Wallet, label: 'Wallet', roles: ['user'] },
+  { href: '/affiliate', icon: Users, label: 'Affiliate', roles: ['user'] },
+  { href: '/integrations', icon: Plug, label: 'Integrations', roles: ['user'] },
+  // Admin items
+  { href: '/admin/analytics', icon: TrendingUp, label: 'Global Analytics', roles: ['admin'] },
+  { href: '/admin/users', icon: UserCog, label: 'User Management', roles: ['admin'] },
+  { href: '/admin/providers', icon: Plug, label: 'Providers', roles: ['admin'] },
+  { href: '/admin/wallet-oversight', icon: Wallet, label: 'Wallet Oversight', roles: ['admin'] },
+  { href: '/admin/fraud-detection', icon: Shield, label: 'Fraud Detection', roles: ['admin'] },
+  // Common items
+  { href: '/settings', icon: Settings, label: 'Settings', roles: ['user', 'admin'] },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { role } = useAuth();
+
+  const navItems = allNavItems.filter(item => item.roles.includes(role));
 
   return (
     <SidebarMenu>

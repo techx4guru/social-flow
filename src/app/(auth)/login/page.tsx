@@ -1,5 +1,7 @@
-import Link from 'next/link';
+'use client';
 
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -11,8 +13,22 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Icons } from '@/components/icons';
+import { Switch } from '@/components/ui/switch';
+import { useState } from 'react';
+import { useAuth } from '@/hooks/use-auth';
+
 
 export default function LoginPage() {
+  const [isDemoAdmin, setIsDemoAdmin] = useState(false);
+  const { setRole } = useAuth();
+  const router = useRouter();
+
+  const handleLogin = () => {
+    const role = isDemoAdmin ? 'admin' : 'user';
+    setRole(role);
+    router.push('/dashboard');
+  };
+
   return (
     <Card className="mx-auto max-w-sm w-full">
       <CardHeader className="space-y-2 text-center">
@@ -24,6 +40,15 @@ export default function LoginPage() {
       </CardHeader>
       <CardContent>
         <div className="grid gap-4">
+          <div className="flex items-center justify-center space-x-2">
+            <Label htmlFor="user-demo">User</Label>
+            <Switch 
+              id="demo-switch" 
+              checked={isDemoAdmin}
+              onCheckedChange={setIsDemoAdmin}
+            />
+            <Label htmlFor="admin-demo">Admin</Label>
+          </div>
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
             <Input
@@ -31,6 +56,7 @@ export default function LoginPage() {
               type="email"
               placeholder="m@example.com"
               required
+              defaultValue={isDemoAdmin ? "admin@socialflow.app" : "user@socialflow.app"}
             />
           </div>
           <div className="grid gap-2">
@@ -43,9 +69,9 @@ export default function LoginPage() {
                 Forgot your password?
               </Link>
             </div>
-            <Input id="password" type="password" required />
+            <Input id="password" type="password" required defaultValue="demopassword" />
           </div>
-          <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
+          <Button onClick={handleLogin} type="submit" className="w-full bg-primary hover:bg-primary/90">
             Login
           </Button>
           <div className="relative">
