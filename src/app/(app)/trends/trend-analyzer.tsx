@@ -1,26 +1,26 @@
-"use client";
+'use client';
 
-import { useActionState, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
-import { analyzeTrend, TrendAnalysisState } from "./actions";
-import { Button } from "@/components/ui/button";
+import {useActionState} from 'react';
+import {useFormStatus} from 'react-dom';
+import {analyzeTrend, TrendAnalysisState} from './actions';
+import {Button} from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { Lightbulb, Loader2, ThumbsDown, ThumbsUp } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
+} from '@/components/ui/card';
+import {Input} from '@/components/ui/input';
+import {Label} from '@/components/ui/label';
+import {Badge} from '@/components/ui/badge';
+import {Lightbulb, Loader2, ThumbsDown, ThumbsUp} from 'lucide-react';
+import {Textarea} from '@/components/ui/textarea';
 
 const initialState: TrendAnalysisState = {};
 
 function SubmitButton() {
-  const { pending } = useFormStatus();
+  const {pending} = useFormStatus();
   return (
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
@@ -28,7 +28,7 @@ function SubmitButton() {
           <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Analyzing...
         </>
       ) : (
-        "Analyze Trend"
+        'Analyze Trend'
       )}
     </Button>
   );
@@ -67,8 +67,8 @@ export function TrendAnalyzer() {
               />
             </div>
             <SubmitButton />
-            {state.error && (
-              <p className="text-sm text-destructive">{JSON.stringify(state.error)}</p>
+            {typeof state.error === 'string' && (
+              <p className="text-sm text-destructive">{state.error}</p>
             )}
           </form>
         </CardContent>
@@ -88,7 +88,10 @@ export function TrendAnalyzer() {
             {state.usefulness ? (
               <div className="space-y-4">
                 {state.usefulness.isUseful ? (
-                  <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">
+                  <Badge
+                    variant="secondary"
+                    className="bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300"
+                  >
                     <ThumbsUp className="mr-2 h-4 w-4" />
                     Likely Useful
                   </Badge>
@@ -98,7 +101,9 @@ export function TrendAnalyzer() {
                     Likely Not Useful
                   </Badge>
                 )}
-                <p className="text-sm text-muted-foreground">{state.usefulness.reason}</p>
+                <p className="text-sm text-muted-foreground">
+                  {state.usefulness.reason}
+                </p>
               </div>
             ) : (
               <div className="text-center text-muted-foreground py-8">
@@ -110,7 +115,9 @@ export function TrendAnalyzer() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline">AI-Generated Content Ideas</CardTitle>
+            <CardTitle className="font-headline">
+              AI-Generated Content Ideas
+            </CardTitle>
             <CardDescription>
               Kickstart your creativity with these ideas based on the trend.
             </CardDescription>
@@ -126,7 +133,7 @@ export function TrendAnalyzer() {
                 ))}
               </ul>
             ) : (
-               <div className="text-center text-muted-foreground py-8">
+              <div className="text-center text-muted-foreground py-8">
                 Your content ideas will appear here.
               </div>
             )}

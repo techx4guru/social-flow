@@ -1,12 +1,12 @@
-"use server";
+'use server';
 
-import { determineTrendUsefulness } from "@/ai/flows/determine-trend-usefulness";
-import { generateContentIdeasFromTrend } from "@/ai/flows/generate-content-ideas-from-trend";
-import { z } from "zod";
+import {determineTrendUsefulness} from '@/ai/flows/determine-trend-usefulness';
+import {generateContentIdeasFromTrend} from '@/ai/flows/generate-content-ideas-from-trend';
+import {z} from 'zod';
 
 const trendSchema = z.object({
-  trendingTopic: z.string().min(3, "Topic must be at least 3 characters long."),
-  userNiche: z.string().min(3, "Niche must be at least 3 characters long."),
+  trendingTopic: z.string().min(3, 'Topic must be at least 3 characters long.'),
+  userNiche: z.string().min(3, 'Niche must be at least 3 characters long.'),
 });
 
 export type TrendAnalysisState = {
@@ -15,7 +15,7 @@ export type TrendAnalysisState = {
     reason: string;
   };
   ideas?: string[];
-  error?: string;
+  error?: string | {[key: string]: any};
   message?: string;
 };
 
@@ -24,8 +24,8 @@ export async function analyzeTrend(
   formData: FormData
 ): Promise<TrendAnalysisState> {
   const validatedFields = trendSchema.safeParse({
-    trendingTopic: formData.get("trendingTopic"),
-    userNiche: formData.get("userNiche"),
+    trendingTopic: formData.get('trendingTopic'),
+    userNiche: formData.get('userNiche'),
   });
 
   if (!validatedFields.success) {
@@ -33,13 +33,13 @@ export async function analyzeTrend(
       error: validatedFields.error.flatten().fieldErrors,
     };
   }
-  
-  const { trendingTopic, userNiche } = validatedFields.data;
+
+  const {trendingTopic, userNiche} = validatedFields.data;
 
   try {
     const [usefulnessResult, ideasResult] = await Promise.all([
-      determineTrendUsefulness({ trendingTopic, userNiche }),
-      generateContentIdeasFromTrend({ trendingTopic, userProfile: userNiche }),
+      determineTrendUsefulness({trendingTopic, userNiche}),
+      generateContentIdeasFromTrend({trendingTopic, userProfile: userNiche}),
     ]);
 
     return {
@@ -48,4 +48,8 @@ export async function analyzeTrend(
     };
   } catch (error) {
     console.error(error);
-    return
+    return {
+      error: 'An unexpected error occurred. Please try again.',
+    };
+  }
+}
