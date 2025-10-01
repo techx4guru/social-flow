@@ -66,3 +66,6 @@ export default function AffiliatePage() {
                     </CardContent>
                 </Card>
             </div>
+        </div>
+    );
+}
