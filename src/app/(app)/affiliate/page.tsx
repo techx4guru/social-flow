@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -14,7 +16,9 @@ export default function AffiliatePage() {
         <div className="flex flex-col gap-8">
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold font-headline">Affiliate Program</h1>
-                <Button>Request Payout</Button>
+                <Button asChild>
+                    <Link href="/affiliate/request-payout">Request Payout</Link>
+                </Button>
             </div>
             
              <Card>
