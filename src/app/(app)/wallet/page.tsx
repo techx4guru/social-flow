@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -37,13 +38,17 @@ export default function WalletPage() {
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold font-headline">Wallet</h1>
                 <div className="flex gap-2">
-                    <Button variant="outline">
-                        <Download className="mr-2 h-4 w-4" />
-                        Deposit
+                    <Button variant="outline" asChild>
+                        <Link href="/wallet/deposit">
+                            <Download className="mr-2 h-4 w-4" />
+                            Deposit
+                        </Link>
                     </Button>
-                    <Button>
-                        <Upload className="mr-2 h-4 w-4" />
-                        Withdraw
+                    <Button asChild>
+                        <Link href="/wallet/withdraw">
+                            <Upload className="mr-2 h-4 w-4" />
+                            Withdraw
+                        </Link>
                     </Button>
                 </div>
             </div>
@@ -94,4 +99,5 @@ export default function WalletPage() {
                 </CardContent>
             </Card>
         </div>
-    )
+    );
+}
